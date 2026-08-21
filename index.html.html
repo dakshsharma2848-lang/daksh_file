@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,tr{
+                border: 2px solid white;
+                border-collapse: collapse;
+               
+        }
+        th{
+            background-color: deepskyblue;
+            color: white;
+        }
+        table{
+            width: 100%;
+            
+        }
+        #nbook{
+            background-color: deepskyblue;
+            color: white;
+            
+        }
+        td{
+            text-align: center;
+        }
+        h1{
+            text-align: center;
+        }
+        #a{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Books list (from Array)</h1>
+    <div id="a">
+    <label for="details">Add New Book:-</label>
+    <input type="text" id="details"></div><br><br>
+    <input type="button" value="Add New Book" onclick="newbook()" id="nbook"><br><br>
+    <div id="list"></div>
+    <script>
+
+        const Books = ["Harry Potter","The Alchemist","Atomic Habits","Clean Code","Web Dev","Linux"];
+        function bookdetails(){
+        let list1 = "<table >";
+            list1+=`<tr>
+                       <th> S.No </th>
+                       <th> Books Name </th>
+                    </tr>`
+        for(let i=0; i<Books.length;i++){
+            //"<tr> <td>"+(i+1)+"</td><td>"+fruits[i]+"</td></tr>"
+            list1+= `<tr>
+                         <td> ${(i+1)} </td>
+                         <td> ${Books[i]} </td>
+                     </tr>` 
+            
+                  
+
+        }
+        list1+="</table>"
+        document.getElementById("list").innerHTML=list1;
+    }
+    bookdetails();
+    function newbook(){
+        let a = document.getElementById("details").value;
+        if(a!="")
+            {
+                Books.push(a);
+                bookdetails();
+               document.getElementById("details").value="";
+
+            }
+            else{
+                alert("please enter the book name");
+            }
+        
+    }
+    </script>
+</body>
+</html>
